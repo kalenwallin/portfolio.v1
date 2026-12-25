@@ -1,0 +1,11 @@
+﻿@page "/blog"
+
+<header>
+    <div class="modal-header slide-in-from-bottom">
+        <h1>Blog</h1>
+    </div>
+</header>
+
+<ContentLoader Context="feed">
+    <PostCards Posts="@feed.GetCategory("blog").Posts" />
+</ContentLoader>

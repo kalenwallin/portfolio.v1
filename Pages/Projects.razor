@@ -1,0 +1,15 @@
+﻿@page "/projects"
+@* Pages that were merged into this one *@
+@page "/websites"
+@page "/videogames"
+@page "/mobileapps"
+
+<header>
+    <div class="modal-header slide-in-from-bottom">
+        <h1>Projects</h1>
+    </div>
+</header>
+
+<ContentLoader Context="feed">
+    <PostCards Posts="@feed.GetCategory("projects").Posts" />
+</ContentLoader>

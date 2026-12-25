@@ -19,6 +19,7 @@ namespace Blazor
 
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
             builder.Services.AddScoped<AppData>();
+            builder.Services.AddScoped<PortfolioContent>();
 
             await builder.Build().RunAsync();
         }

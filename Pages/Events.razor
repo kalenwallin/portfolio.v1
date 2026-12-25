@@ -1,0 +1,21 @@
+﻿@page "/events"
+
+<header>
+    <div class="modal-header slide-in-from-bottom">
+        <h1>Events</h1>
+    </div>
+</header>
+
+<ContentLoader Context="feed">
+    @{ var events = feed.GetCategory("events"); }
+    <div class="events slide-in-from-bottom-light">
+        <h2>Upcoming</h2>
+        @if (events.Upcoming.Count == 0)
+        {
+            <p>Nothing on the calendar right now.</p>
+        }
+        <EventsTable Events="@events.Upcoming" />
+        <h2>Past</h2>
+        <EventsTable Events="@events.Past" />
+    </div>
+</ContentLoader>

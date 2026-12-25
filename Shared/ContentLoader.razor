@@ -1,0 +1,37 @@
+﻿@inject Services.PortfolioContent Content
+
+@if (feed != null)
+{
+    @ChildContent(feed)
+}
+else if (failed)
+{
+    <p class="content-status">
+        This content couldn't be loaded. You can still see it at
+        <a href="https://kalenwallin.com">kalenwallin.com</a>.
+    </p>
+}
+else
+{
+    <p class="content-status">Loading...</p>
+}
+
+@code {
+    [Parameter] public RenderFragment<Services.PortfolioFeed> ChildContent { get; set; }
+
+    private Services.PortfolioFeed feed;
+    private bool failed;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            feed = await Content.GetAsync();
+        }
+        catch (Exception e)
+        {
+            Console.Error.WriteLine($"Couldn't load the portfolio content: {e.Message}");
+            failed = true;
+        }
+    }
+}

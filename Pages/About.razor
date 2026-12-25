@@ -11,107 +11,30 @@
 
 <div class="about-row slide-in-from-bottom-light">
     <div class="about-column">
-        <table class="responsive-table">
-            <tr>
-                <th>Year</th>
-                <th>Description</th>
-            </tr>
-
-            <tr>
-                <td>2025</td>
-                <td>
-                    - Gave a talk about how to use Notion as a CMS at NebraskaJS' Lightning Talk meetup in Omaha, NE in
-                    March.<br />
-                    - Started CropCache development in June.<br />
-                    - Released MVP for CropCache in August.<br />
-                    - Started NCI Field Report web app development in September.<br />
-                    - Released MVP for the NCI Field Report web app in October.<br />
-                    - Created a real-time multiplayer to-do list to learn how fractional indexing works.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2024</td>
-                <td>
-                    - Finished freelance graphic design contract for Mystic Rhoads Productions in April. Occasionally
-                    will help with maintenance but no new projects or features.<br />
-                    - Released MVP for SnapScale in August.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2023</td>
-                <td>
-                    - Graduated with honors and highest distinction from the University of Nebraska-Lincoln with a
-                    Bachelor of Science in Computer Science and a minor in Mathematics in August.<br />
-                    - Started graphic designing for Mystic Rhoads Productions part-time in June.<br />
-                    - Started SnapScale development in August.<br />
-                    - Started software development internship at Sandhills Global full-time in October. Promoted to
-                    junior position in December.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2022</td>
-                <td>
-                    - Studied abroad at Reykjavik University in Iceland from January to June.<br />
-                    - Worked remotely as a Django web developer for FarmAfield full-time from July to August.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2021</td>
-                <td>
-                    - Worked remotely as a Django web developer intern at FarmAfield full-time from June to August and
-                    in-office part-time from August to November.<br />
-                    - Worked as a Teaching Assistant in Software Engineering (CSCE 361) from August to December.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2020</td>
-                <td>
-                    - Joined University of Nebraska Honors.
-                </td>
-            </tr>
-
-            <tr>
-                <td>2019</td>
-                <td>
-                    - Started studying at the University of Nebraska-Lincoln in August.<br />
-                    - Graduated from Chase County High School as the valedictorian in May.
-                </td>
-            </tr>
-
-        </table>
-
-        <style>
-            .responsive-table {
-                border: 1px solid #ccc;
-                margin-left: -1rem;
-                margin-bottom: 1rem;
-            }
-
-            .responsive-table th,
-            .responsive-table td {
-                padding: 1rem;
-                border: 1px solid #ccc;
-            }
-
-            .responsive-table th {
-                background-color: #ccc;
-            }
-
-            body.dark-theme .responsive-table,
-            body.dark-theme .responsive-table th,
-            body.dark-theme .responsive-table td {
-                border: 1px solid #333;
-            }
-
-            body.dark-theme .responsive-table th {
-                background-color: #333;
-            }
-        </style>
+        <ContentLoader Context="feed">
+            <p class="about-p">@feed.About.Intro</p>
+            <table class="responsive-table">
+                <tr>
+                    <th>Year</th>
+                    <th>Description</th>
+                </tr>
+                @foreach (var year in feed.About.Timeline)
+                {
+                    <tr>
+                        <td>@year.Year</td>
+                        <td>
+                            @foreach (var entry in year.Entries)
+                            {
+                                <div>
+                                    @* On one line, since Razor would add a space around each part *@
+                                    - @entry.When: @foreach (var part in entry.Text) { if (part.Url != null) {<a href="@part.Url" target="_blank">@part.Text</a>} else {<text>@part.Text</text>} }
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </ContentLoader>
         <p class="about-p">
             I am a Software Engineer from Imperial, Nebraska. After graduating with honors and the highest distinction
             from the University of Nebraska-Lincoln (UNL) in August 2023, I earned my bachelor's degree in computer
@@ -133,10 +56,6 @@
             natural curiosity and discipline keep me motivated, encouraging steady progress and effectively preventing
             burnout. My ability to work effectively in a team environment further enhances my potential contribution to
             prospective collaborations.
-            <br /><br />
-            Currently, I work as a Software Developer at Sandhills Global in Lincoln, Nebraska where I develop and
-            maintain a web agreement editor. I also maintain various exisiting internal and external facing Web apps
-            and APIs.
         </p>
     </div>
     <div class="about-column2">

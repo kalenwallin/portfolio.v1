@@ -1,0 +1,39 @@
+﻿<div class="row slide-in-from-bottom-light">
+    @foreach (var post in Posts)
+    {
+        <div class="column to-slide-bottom-light animate" @key="post.Url">
+            <div class="card" @onclick="() => selected = post">
+                <div class="img-container">
+                    @if (post.Cover != null)
+                    {
+                        <img class="post-cover" loading="lazy" src="@post.Cover" alt="@post.Title">
+                    }
+                </div>
+                <div class="container">
+                    <h4><b>@post.Title</b></h4>
+                    <p>@post.Description</p>
+                    <p style="font-size: 12px">@post.Year</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<br />
+
+@if (selected != null)
+{
+    <div class="modal" style="display: block" @onclick="() => selected = null">
+        <div class="modal-content notion animate">
+            <div class="iframe_container">
+                <iframe src="@selected.Url" title="@selected.Title" style="width: 100%; height: 95%;"></iframe>
+                <button class="btn-block" type="button">Done</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public List<Services.Post> Posts { get; set; }
+
+    private Services.Post selected;
+}

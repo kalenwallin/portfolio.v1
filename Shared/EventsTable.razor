@@ -1,0 +1,31 @@
+﻿@if (Events.Count > 0)
+{
+    <table class="responsive-table">
+        <tr>
+            <th>Date</th>
+            <th>Event</th>
+        </tr>
+        @foreach (var item in Events)
+        {
+            <tr>
+                <td class="event-date">@item.Date</td>
+                <td>
+                    @if (item.Url != null)
+                    {
+                        <a href="@item.Url" target="_blank">@item.Title</a>
+                    }
+                    else
+                    {
+                        @item.Title
+                    }
+                    <br />
+                    <small>@item.Details</small>
+                </td>
+            </tr>
+        }
+    </table>
+}
+
+@code {
+    [Parameter] public List<Services.Event> Events { get; set; }
+}

@@ -866,3 +866,48 @@ dd {
 iframe {
     border: none;
 }
+
+.responsive-table {
+    border: 1px solid #ccc;
+    margin-left: -1rem;
+    margin-bottom: 1rem;
+}
+
+.responsive-table th,
+.responsive-table td {
+    padding: 1rem;
+    border: 1px solid #ccc;
+}
+
+.responsive-table th {
+    background-color: #ccc;
+}
+
+body.dark-theme .responsive-table,
+body.dark-theme .responsive-table th,
+body.dark-theme .responsive-table td {
+    border: 1px solid #333;
+}
+
+body.dark-theme .responsive-table th {
+    background-color: #333;
+}
+
+.post-cover {
+    width: 100%;
+    aspect-ratio: 12 / 5;
+    object-fit: cover;
+}
+
+.events, .content-status {
+    padding: 2rem 1rem 0 2rem;
+}
+
+.events h2 {
+    margin-left: -1rem;
+    text-align: left;
+}
+
+.event-date {
+    white-space: nowrap;
+}
